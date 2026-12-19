@@ -56,6 +56,4 @@ Open `http://localhost:5500/dashboard.html`.
 Blog data is currently stored in a temporary in-memory array. Data resets when the backend server restarts.
 
 ## Developed By
-Siddhi
-
 Siddhi Pawar
