@@ -25,7 +25,8 @@ A full-stack Blog Application developed as part of my Codemax Digital Solutions 
 ## How to Run
 
 ### 1. Start the backend
-Open a terminal inside the `backend` folder and run:
+
+Open a terminal inside the `backend` folder:
 
 ```bash
 npm install
@@ -35,7 +36,8 @@ node server.js
 Backend runs at `http://localhost:5000`.
 
 ### 2. Start the frontend
-Open another terminal inside the project folder and run:
+
+Open another terminal inside the project folder:
 
 ```bash
 npx http-server -p 5500
@@ -55,3 +57,5 @@ Blog data is currently stored in a temporary in-memory array. Data resets when t
 
 ## Developed By
 Siddhi
+
+Siddhi Pawar
