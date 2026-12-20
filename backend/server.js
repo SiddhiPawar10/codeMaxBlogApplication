@@ -17,7 +17,7 @@ app.use(express.static(path.join(__dirname, "..")));
 app.use("/api/blogs", blogRoutes);
 app.use("/api/auth", authRoutes);
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.get("/", (req, res) => {
     res.send("Blog Application Backend is Running!");
