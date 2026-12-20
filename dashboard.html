@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - My Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create_blog.html">Create Blog</a>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-header">
+            <div>
+                <span class="section-tag">YOUR PERSONAL SPACE</span>
+                <h1>Welcome Back!</h1>
+                <p>Manage your stories and share your ideas with the world.</p>
+            </div>
+
+            <a href="create_blog.html" class="primary-link">
+                + Create New Blog
+            </a>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+    <span>Total Blogs</span>
+    <h2 id="totalBlogs">00</h2>
+    <p>Your created posts</p>
+</div>
+
+<div class="stat-card">
+    <span>Published</span>
+    <h2 id="publishedBlogs">00</h2>
+    <p>Live blog posts</p>
+</div>
+
+<div class="stat-card">
+    <span>Drafts</span>
+    <h2 id="draftBlogs">00</h2>
+    <p>Work in progress</p>
+</div>
+
+        </section>
+
+        <section class="dashboard-posts">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">CONTENT LIBRARY</span>
+                    <h2>Your Blog Posts</h2>
+                </div>
+            </div>
+
+            <div class="blog-container" id="blogContainer">
+    <p>Loading blogs...</p>
+</div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
