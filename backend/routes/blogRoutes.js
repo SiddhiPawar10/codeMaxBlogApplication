@@ -1,11 +1,15 @@
 const express = require("express");
 const router = express.Router();
 const Blog = require("../models/Blog");
+const authenticateToken = require("../middleware/authMiddleware");
+router.use(authenticateToken);
 
 // GET API - Fetch all blogs
 router.get("/", async (req, res) => {
     try {
-        const blogs = await Blog.find().sort({ createdAt: -1 });
+        const blogs = await Blog.find({
+    user: req.user.userId
+}).sort({ createdAt: -1 });
 
         res.status(200).json({
             message: "All blogs fetched successfully!",
@@ -54,11 +58,12 @@ router.post("/", async (req, res) => {
         }
 
         const newBlog = await Blog.create({
-            title: title.trim(),
-            author: author.trim(),
-            category: category.trim(),
-            content: content.trim()
-        });
+    title: title.trim(),
+    author: author.trim(),
+    category: category.trim(),
+    content: content.trim(),
+    user: req.user.userId
+});
 
         res.status(201).json({
             message: "Blog created successfully!",
@@ -107,8 +112,11 @@ router.put("/:id", async (req, res) => {
             });
         }
 
-        const updatedBlog = await Blog.findByIdAndUpdate(
-            req.params.id,
+        const updatedBlog = await Blog.findOneAndUpdate(
+    {
+        _id: req.params.id,
+        user: req.user.userId
+    },
             {
                 title: title.trim(),
                 author: author.trim(),
@@ -144,7 +152,10 @@ router.put("/:id", async (req, res) => {
  // DELETE API - Delete an existing blog
 router.delete("/:id", async (req, res) => {
     try {
-        const deletedBlog = await Blog.findByIdAndDelete(req.params.id);
+        const deletedBlog = await Blog.findOneAndDelete({
+    _id: req.params.id,
+    user: req.user.userId
+});
 
         if (!deletedBlog) {
             return res.status(404).json({
