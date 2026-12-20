@@ -999,3 +999,225 @@ nav a[href="create_blog.html"]:hover {
     background: #238b73;
     color: #ffffff;
 }
+
+
+/* ===== Edit Blog Modal ===== */
+
+.edit-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.edit-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalFadeIn 0.25s ease;
+}
+
+.edit-modal-content h2 {
+    color: #173f3a;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.edit-modal-content > p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.edit-modal-content label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.edit-modal-content input,
+.edit-modal-content textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce5e2;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.edit-modal-content input:focus,
+.edit-modal-content textarea:focus {
+    border-color: #159b83;
+    box-shadow: 0 0 0 3px rgba(21, 155, 131, 0.12);
+}
+
+.edit-modal-content textarea {
+    resize: vertical;
+}
+
+.edit-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-modal-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#cancelEdit {
+    background: #edf2f1;
+    color: #334155;
+}
+
+.edit-modal-actions button[type="submit"] {
+    background: #159b83;
+    color: #ffffff;
+}
+
+.edit-modal-actions button[type="submit"]:hover {
+    background: #117b69;
+}
+
+#cancelEdit:hover {
+    background: #dce5e2;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .edit-modal-content {
+        padding: 24px;
+    }
+
+    .edit-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .edit-modal-actions button {
+        width: 100%;
+    }
+}
+
+/* ===== Delete Confirmation Modal ===== */
+
+.delete-modal-content {
+    max-width: 430px;
+    text-align: center;
+}
+
+.delete-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.delete-modal-content h2 {
+    color: #1e293b;
+}
+
+.delete-modal-content > p {
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.delete-modal-content .edit-modal-actions {
+    justify-content: center;
+}
+
+#confirmDelete {
+    background: #dc3545;
+    color: white;
+}
+
+#confirmDelete:hover {
+    background: #b91c1c;
+}
+
+#cancelDelete {
+    background: #edf2f1;
+    color: #334155;
+}
+
+/* ===== Blog Search and Category Filter ===== */
+
+.blog-filters {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.blog-filters input,
+.blog-filters select {
+    padding: 13px 16px;
+    border: 1px solid #dce5e2;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+}
+
+.blog-filters input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.blog-filters select {
+    min-width: 190px;
+    cursor: pointer;
+}
+
+.blog-filters input:focus,
+.blog-filters select:focus {
+    border-color: #159b83;
+    box-shadow: 0 0 0 3px rgba(21, 155, 131, 0.12);
+}
+
+@media (max-width: 600px) {
+    .blog-filters {
+        flex-direction: column;
+    }
+
+    .blog-filters input,
+    .blog-filters select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

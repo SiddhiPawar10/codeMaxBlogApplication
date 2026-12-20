@@ -73,4 +73,98 @@ router.post("/", async (req, res) => {
     }
 });
 
+
+// PUT API - Update an existing blog
+router.put("/:id", async (req, res) => {
+    try {
+        const { title, author, category, content } = req.body || {};
+
+        if (!title || !author || !category || !content) {
+            return res.status(400).json({
+                message: "All fields are required!"
+            });
+        }
+
+        if (
+            typeof title !== "string" ||
+            typeof author !== "string" ||
+            typeof category !== "string" ||
+            typeof content !== "string"
+        ) {
+            return res.status(400).json({
+                message: "All fields must contain text!"
+            });
+        }
+
+        if (
+            !title.trim() ||
+            !author.trim() ||
+            !category.trim() ||
+            !content.trim()
+        ) {
+            return res.status(400).json({
+                message: "Fields cannot contain only spaces!"
+            });
+        }
+
+        const updatedBlog = await Blog.findByIdAndUpdate(
+            req.params.id,
+            {
+                title: title.trim(),
+                author: author.trim(),
+                category: category.trim(),
+                content: content.trim()
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!updatedBlog) {
+            return res.status(404).json({
+                message: "Blog not found!"
+            });
+        }
+
+        res.status(200).json({
+            message: "Blog updated successfully!",
+            blog: updatedBlog
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: "Error updating blog",
+            error: error.message
+        });
+    }
+});
+
+
+ // DELETE API - Delete an existing blog
+router.delete("/:id", async (req, res) => {
+    try {
+        const deletedBlog = await Blog.findByIdAndDelete(req.params.id);
+
+        if (!deletedBlog) {
+            return res.status(404).json({
+                message: "Blog not found!"
+            });
+        }
+
+        res.status(200).json({
+            message: "Blog deleted successfully!",
+            blog: deletedBlog
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: "Error deleting blog",
+            error: error.message
+        });
+    }
+});
+
+
+
 module.exports = router;

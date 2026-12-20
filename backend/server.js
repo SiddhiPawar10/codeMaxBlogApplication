@@ -1,13 +1,17 @@
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const blogRoutes = require("./routes/blogRoutes");
 const connectDB = require("./db");
+
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.use(express.static(path.join(__dirname, "..")));
 
 app.use("/api/blogs", blogRoutes);
 
